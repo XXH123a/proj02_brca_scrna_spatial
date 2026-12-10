@@ -1,0 +1,29 @@
+name: sc_py
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - anndata=0.10.9
+  - git
+  - harmonypy
+  - leidenalg
+  - matplotlib
+  - numba=0.60.0
+  - numpy=1.26.4
+  - pandas=2.2.3
+  - pynndescent=0.5.13
+  - pytest
+  - python=3.11
+  - python-igraph
+  - scanpy=1.10.4
+  - scikit-learn
+  - seaborn
+  - umap-learn=0.5.7
+  - pip:
+    - numpy==1.26.4
+    - pandas==2.2.3
+    - polars==0.20.31
+    - pyarrow==14.0.2
+    - tabulate==0.10.0
+
+prefix: "/home/xxh/miniforge3/envs/sc_py"

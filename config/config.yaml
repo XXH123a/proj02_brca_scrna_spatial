@@ -1,0 +1,10 @@
+env_bins:
+  sc_py: "/home/xxh/miniforge3/envs/sc_py/bin/python"
+  env_infercnv: "/home/xxh/miniforge3/envs/env_infercnv/bin/python"
+  env_comm: "/home/xxh/miniforge3/envs/env_comm/bin/python"
+  sc_r: "/home/xxh/miniforge3/envs/sc_r/bin/Rscript"
+
+inputs:
+  scrna_mtx: "00_rawdata/scrna_gse176078/Wu_etal_2021_BRCA_scRNASeq/count_matrix_sparse.mtx"
+  scrna_meta: "00_rawdata/scrna_gse176078/Wu_etal_2021_BRCA_scRNASeq/metadata.csv"
+  visium_h5: "00_rawdata/visium_brca/Visium_Human_Breast_Cancer_filtered_feature_bc_matrix.h5"

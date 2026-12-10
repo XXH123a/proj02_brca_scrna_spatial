@@ -1,0 +1,114 @@
+configfile: "config/config.yaml"
+
+rule all:
+    input:
+        "01_qc_cluster/01_qc_violin_clean.png",
+        "01_qc_cluster/02_harmony_compare.png",
+        "02_annotation/06_subtype_proportion_barplot.png",
+        "03_advanced/07_cnv_chromosome_heatmap.png",
+        "03_advanced/10_cellcomm_liana_dotplot.png",
+        "03_advanced/11_tcell_pseudotime_umap.png",
+        "04_spatial/13_visium_rctd_spatial_map.png",
+        "04_spatial/14_visium_celltype_correlation.png"
+
+rule part1_qc_harmony:
+    input:
+        mtx=config["inputs"]["scrna_mtx"],
+        meta=config["inputs"]["scrna_meta"]
+    output:
+        h5ad="01_qc_cluster/brca_100k_harmony.h5ad",
+        fig="01_qc_cluster/02_harmony_compare.png"
+    params:
+        py=config["env_bins"]["sc_py"]
+    log:
+        "logs/snakemake_part1_qc_harmony.log"
+    shell:
+        "{params.py} -u scripts/01_load_qc_harmony.py > {log} 2>&1"
+
+rule part1b_replot_qc:
+    input:
+        "01_qc_cluster/brca_100k_harmony.h5ad"
+    output:
+        "01_qc_cluster/01_qc_violin_clean.png"
+    params:
+        py=config["env_bins"]["sc_py"]
+    shell:
+        "{params.py} scripts/01b_replot_qc.py"
+
+rule part1c_annotation:
+    input:
+        "01_qc_cluster/brca_100k_harmony.h5ad"
+    output:
+        h5ad="02_annotation/brca_100k_annotated.h5ad",
+        dotplot="02_annotation/03_canonical_markers_dotplot.png"
+    params:
+        py=config["env_bins"]["sc_py"]
+    log:
+        "logs/snakemake_part1c_anno.log"
+    shell:
+        "{params.py} -u scripts/02_annotation.py > {log} 2>&1"
+
+rule part1d_finalize_annotation:
+    input:
+        "02_annotation/brca_100k_annotated.h5ad"
+    output:
+        h5ad="02_annotation/brca_100k_manual_annotated.h5ad",
+        bar="02_annotation/06_subtype_proportion_barplot.png"
+    params:
+        py=config["env_bins"]["sc_py"]
+    shell:
+        "{params.py} -u scripts/02b_finalize_annotation.py"
+
+rule part2_infercnv:
+    input:
+        "02_annotation/brca_100k_manual_annotated.h5ad"
+    output:
+        h5ad="03_advanced/brca_100k_cnv.h5ad",
+        heatmap="03_advanced/07_cnv_chromosome_heatmap.png"
+    params:
+        py=config["env_bins"]["env_infercnv"]
+    log:
+        "logs/snakemake_part2_infercnv.log"
+    shell:
+        "{params.py} -u scripts/03_infercnv.py > {log} 2>&1"
+
+rule part3_cellcomm_pseudotime:
+    input:
+        "03_advanced/brca_100k_cnv.h5ad"
+    output:
+        h5ad="03_advanced/brca_100k_final.h5ad",
+        comm_csv="03_advanced/liana_cellcomm_all_results.csv",
+        comm_fig="03_advanced/10_cellcomm_liana_dotplot.png",
+        dpt_fig="03_advanced/11_tcell_pseudotime_umap.png"
+    params:
+        py=config["env_bins"]["env_comm"]
+    log:
+        "logs/snakemake_part3_comm.log"
+    shell:
+        "{params.py} -u scripts/04_cellcomm_pseudotime.py > {log} 2>&1"
+
+rule part4a_export_ref:
+    input:
+        "03_advanced/brca_100k_final.h5ad"
+    output:
+        mtx="04_spatial/sc_ref_for_rctd/matrix.mtx",
+        meta="04_spatial/sc_ref_for_rctd/celltype_ref.csv"
+    params:
+        py=config["env_bins"]["sc_py"]
+    shell:
+        "{params.py} -u scripts/05a_export_sc_ref_for_rctd.py"
+
+rule part4b_visium_rctd:
+    input:
+        visium=config["inputs"]["visium_h5"],
+        mtx="04_spatial/sc_ref_for_rctd/matrix.mtx"
+    output:
+        weights="04_spatial/rctd_spot_celltype_weights.csv",
+        fig_map="04_spatial/13_visium_rctd_spatial_map.png",
+        fig_cor="04_spatial/14_visium_celltype_correlation.png"
+    params:
+        rscript=config["env_bins"]["sc_r"]
+    log:
+        "logs/snakemake_part4b_rctd.log"
+    shell:
+        "{params.rscript} scripts/05b_visium_rctd.R > {log} 2>&1"

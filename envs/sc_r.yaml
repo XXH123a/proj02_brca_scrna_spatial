@@ -1,0 +1,16 @@
+name: sc_r
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - bioconductor-singlecellexperiment
+  - r-base=4.4
+  - r-biocmanager
+  - r-devtools
+  - r-harmony
+  - r-hdf5r
+  - r-patchwork
+  - r-seurat
+  - r-tidyverse
+
+prefix: "/home/xxh/miniforge3/envs/sc_r"

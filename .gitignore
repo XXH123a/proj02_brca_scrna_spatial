@@ -1,0 +1,17 @@
+00_rawdata/
+04_spatial/sc_ref_for_rctd/
+logs/
+.snakemake/
+.pytest_cache/
+__pycache__/
+*.h5ad
+*.rds
+*.h5
+*.mtx
+*.tar
+*.tar.gz
+*.sif
+*.pdf
+*.csv
+!02_annotation/subtype_celltype_proportions.csv
+05_seurat_r/*.csv
