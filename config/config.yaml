@@ -1,7 +1,7 @@
 env_bins:
-  sc_py: "/home/xxh/miniforge3/envs/sc_py/bin/python"
-  env_infercnv: "/home/xxh/miniforge3/envs/env_infercnv/bin/python"
-  env_comm: "/home/xxh/miniforge3/envs/env_comm/bin/python"
+  sc_py: "LD_LIBRARY_PATH=/home/xxh/miniforge3/envs/sc_py/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} /home/xxh/miniforge3/envs/sc_py/bin/python"
+  env_infercnv: "LD_LIBRARY_PATH=/home/xxh/miniforge3/envs/env_infercnv/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} /home/xxh/miniforge3/envs/env_infercnv/bin/python"
+  env_comm: "LD_LIBRARY_PATH=/home/xxh/miniforge3/envs/env_comm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} /home/xxh/miniforge3/envs/env_comm/bin/python"
   sc_r: "/home/xxh/miniforge3/envs/sc_r/bin/Rscript"
 
 inputs:
