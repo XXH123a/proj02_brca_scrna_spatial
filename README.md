@@ -12,8 +12,8 @@
 | **Part 2: 恶性肿瘤上皮鉴定** | `inferCNVpy` + `GRCh38-2024-A GTF` | 匹配 `19,432` 个基因染色体坐标，以正常免疫/内皮细胞为二倍体基线，精准识别 `chr1q` 扩增、`chr6` 缺失等肿瘤特征（并排查出浆母细胞 `chr2` 免疫球蛋白高表达导致的假阳性滑窗信号），将混杂上皮成功拆分为 `Cancer_Epithelial`（CNV 均值 `0.0120`）与 `Normal_Epithelial`（均值 `0.0053`）。 |
 | **Part 3: 细胞通讯与发育轨迹** | `LIANA` (`CellPhoneDB`/`CellChat`共识) + `DPT` | 检出 `40,972` 条配受体互作记录，锁定 `CAFs/Myeloid -> T_CD8/T_Treg/NK` 免疫抑制轴（`LGALS1-CD69/PTPRC`、`B2M/HLA-B-KLRC1`）；构建 `T_CD4 -> T_Treg` 单一真实谱系扩散拟时序，验证主控转录因子 `FOXP3` 沿伪时间激活上升。 |
 | **Part 4: 空间转录组反卷积** | `Seurat v5` + `RCTD (spacexr)` | 将 10 万单细胞图谱映射至 `10x Visium` 乳腺癌切片，无监督空间域聚类高度吻合 H&E 病理癌巢边界，定量揭示 `Cancer_Epithelial`（占切片 `66.3%`）与间质免疫走廊（`CAFs` / `Myeloid` / `T_Treg` 共定位）之间的空间免疫排斥结构，修正单细胞解离造成的细胞比例偏倚。 |
-| **Part 6: TCGA 临床队列生存验证** | `cBioPortal API` + `lifelines` + `SciPy` | 拉取并清洗 `1,069` 例 TCGA-BRCA 患者临床随访与表达数据，验证 `CD8A` 高表达显著延长总生存期（`Log-rank p = 0.0103`），并在千例大队列跨库复现 `TNBC` 亚型 `MKI67` 显著高表达特征（`Kruskal-Wallis p = 2.42e-90`）。 |
 | **Part 5: 跨语言复现与工程化封装** | `R Seurat 5.5` + `Snakemake 9` + `pytest` | 在 R 端独立抽样复现 `Harmony` 聚类验证一致性；通过 `Snakemake` 实现 **4 套独立 Mamba 沙盒环境**动态调度，导出 `envs/*.yaml` 固化环境，并编写 `pytest` 自动化质量校验测试（图件完整性、配受体库、反卷积权重归一化检验全部 `PASSED`）。 |
+| **Part 6: TCGA 临床队列生存验证** | `cBioPortal API` + `lifelines` + `SciPy` | 拉取并清洗 `1,069` 例 TCGA-BRCA 患者临床随访与表达数据，验证 `CD8A` 高表达显著延长总生存期（`Log-rank p = 0.0103`），并在千例大队列跨库复现 `TNBC` 亚型 `MKI67` 显著高表达特征（`Kruskal-Wallis p = 2.42e-90`）。 |
 
 ---
 
