@@ -1,6 +1,6 @@
-# 人类乳腺癌单细胞与空间转录组多组学自动化分析流程 (BRCA scRNA-seq & Spatial Pipeline)
+# 人类乳腺癌单细胞与空间转录组整合分析自动化流水线 (BRCA scRNA-seq & Spatial Integration Pipeline)
 
-基于 **Snakemake 9**、**Python (`Scanpy` / `inferCNVpy` / `LIANA` / `lifelines`)**、**R (`Seurat v5` / `RCTD`)** 与 **`pytest`** 搭建的可复现肿瘤微环境（TME）多组学分析、临床外部队列验证与自动化交付管线。
+基于 **Snakemake 9**、**Python (`Scanpy` / `inferCNVpy` / `LIANA` / `lifelines`)**、**R (`Seurat v5` / `RCTD`)** 与 **`pytest`** 搭建的可复现肿瘤微环境（TME）单细胞与空间转录组整合分析、临床外部队列验证与自动化交付管线。
 
 ---
 
