@@ -9,7 +9,9 @@ rule all:
         "03_advanced/10_cellcomm_liana_dotplot.png",
         "03_advanced/11_tcell_pseudotime_umap.png",
         "04_spatial/13_visium_rctd_spatial_map.png",
-        "04_spatial/14_visium_celltype_correlation.png"
+        "04_spatial/14_visium_celltype_correlation.png",
+        "05_seurat_r/15_seurat_v5_harmony_umap.png",
+        "06_tcga_clinical/16_tcga_brca_survival_subtype.png"
 
 rule part1_qc_harmony:
     input:
@@ -112,3 +114,28 @@ rule part4b_visium_rctd:
         "logs/snakemake_part4b_rctd.log"
     shell:
         "{params.rscript} scripts/05b_visium_rctd.R > {log} 2>&1"
+
+rule part5_seurat_r_validation:
+    input:
+        mtx="04_spatial/sc_ref_for_rctd/matrix.mtx",
+        meta="04_spatial/sc_ref_for_rctd/celltype_ref.csv"
+    output:
+        fig="05_seurat_r/15_seurat_v5_harmony_umap.png",
+        markers="05_seurat_r/seurat_top5_markers.csv"
+    params:
+        rscript=config["env_bins"]["sc_r"]
+    log:
+        "logs/snakemake_part5_seurat_r.log"
+    shell:
+        "{params.rscript} scripts/06_seurat_v5_practice.R > {log} 2>&1"
+
+rule part6_tcga_survival:
+    output:
+        csv="06_tcga_clinical/tcga_brca_merged.csv",
+        fig="06_tcga_clinical/16_tcga_brca_survival_subtype.png"
+    params:
+        py=config["env_bins"]["sc_py"]
+    log:
+        "logs/snakemake_part6_tcga.log"
+    shell:
+        "{params.py} -u scripts/07_tcga_survival.py > {log} 2>&1"
