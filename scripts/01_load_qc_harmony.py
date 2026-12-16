@@ -44,6 +44,14 @@ sc.pl.violin(
 plt.savefig(f"{out_dir}/01_qc_violin.png", bbox_inches="tight")
 plt.close()
 
+# 通用防呆质控过滤（确保流水线接入未清洗原始矩阵时自动拦截碎片与死细胞；GSE176078 已满足基线）
+sc.pp.filter_cells(adata, min_genes=200)
+sc.pp.filter_genes(adata, min_cells=3)
+adata = adata[adata.obs["pct_counts_mt"] <= 20.0].copy()
+# 注：若输入为未经去双细胞处理的原始队列，可取消下方注释启用按批次检测双细胞：
+# sc.pp.scrublet(adata, batch_key="orig.ident")
+# adata = adata[~adata.obs["predicted_doublet"]].copy()
+
 # 保留原始 counts 备份，供后续差异分析或细胞通讯使用
 adata.layers["counts"] = adata.X.copy()
 
