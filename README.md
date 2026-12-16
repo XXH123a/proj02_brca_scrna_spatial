@@ -1,6 +1,7 @@
 # 人类乳腺癌单细胞转录组与空间转录组自动化分析流程 (BRCA scRNA-seq & Spatial Pipeline)
 
 本项目以 Snakemake 为工作流引擎，整合 Python（Scanpy / inferCNVpy / LIANA / lifelines） 与 R（Seurat v5 / RCTD），构建可复现的乳腺癌单细胞与空间转录组整合分析体系，涵盖数据质控与整合、细胞精细注释、恶性上皮推断、细胞通讯与拟时序分析、Visium 空间反卷积，以及 TCGA-BRCA 外部队列验证与生存分析；通过 Snakemake 工作流编排、多环境依赖隔离与 pytest 自动化测试，实现分析任务的标准化执行、质量控制与可复现交付。
+
 ---
 
 ## 一、 核心架构与业务产出
